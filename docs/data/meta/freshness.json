@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-15T22:32:32.699779+09:00",
+  "generated_at": "2026-09-15T22:33:19.617992+09:00",
   "sources": {
     "Vault Sync": {
       "status": "completed",
@@ -52,9 +52,9 @@
     },
     "Vault Journal": {
       "status": "completed",
-      "last_built": "2026-09-15T22:31:50.291785+09:00",
+      "last_built": "2026-09-15T22:32:34.745831+09:00",
       "expected_T_min": 30,
-      "items": 0,
+      "items": 33,
       "duration_ms": 0
     },
     "News Research": {
@@ -73,7 +73,7 @@
     },
     "Publisher": {
       "status": "completed",
-      "last_built": "2026-09-15T22:32:32.692036+09:00",
+      "last_built": "2026-09-15T22:33:19.610481+09:00",
       "expected_T_min": 30,
       "items": 4,
       "duration_ms": 0
