@@ -1,89 +1,89 @@
 {
-  "generated_at": "2026-09-15T22:33:19.617992+09:00",
+  "generated_at": "2026-10-03T15:36:35.391038+09:00",
   "sources": {
     "Vault Sync": {
       "status": "completed",
-      "last_built": "2026-09-15T22:30:15.180961+09:00",
+      "last_built": "2026-10-03T15:36:31.469131+09:00",
       "expected_T_min": 30,
       "items": 1,
-      "duration_ms": 25
+      "duration_ms": 7
     },
     "Asset Kiwoom": {
       "status": "completed",
-      "last_built": "2026-09-15T22:31:05.006427+09:00",
+      "last_built": "2026-10-03T15:36:31.616123+09:00",
       "expected_T_min": 1440,
       "items": 2,
-      "duration_ms": 132
+      "duration_ms": 395
     },
     "Asset KIS 위탁": {
       "status": "completed",
-      "last_built": "2026-09-15T22:31:05.138940+09:00",
+      "last_built": "2026-10-03T15:36:32.012454+09:00",
       "expected_T_min": 720,
       "items": 8,
-      "duration_ms": 1100
+      "duration_ms": 1153
     },
     "Asset KIS ISA": {
       "status": "completed",
-      "last_built": "2026-09-15T22:31:06.238898+09:00",
+      "last_built": "2026-10-03T15:36:33.165435+09:00",
       "expected_T_min": 720,
       "items": 9,
-      "duration_ms": 624
+      "duration_ms": 510
     },
     "Asset BYBIT": {
       "status": "completed",
-      "last_built": "2026-09-15T22:31:06.863882+09:00",
+      "last_built": "2026-10-03T15:36:33.675505+09:00",
       "expected_T_min": 720,
       "items": 4,
-      "duration_ms": 666
+      "duration_ms": 529
     },
     "Data Officer": {
       "status": "completed",
-      "last_built": "2026-09-15T22:30:15.627150+09:00",
+      "last_built": "2026-10-03T15:36:34.205359+09:00",
       "expected_T_min": 30,
       "items": 26,
-      "duration_ms": 958
+      "duration_ms": 694
     },
     "Asset Publish": {
       "status": "completed",
-      "last_built": "2026-09-15T22:31:07.601529+09:00",
+      "last_built": "2026-10-03T15:36:34.961964+09:00",
       "expected_T_min": 720,
       "items": 4,
       "duration_ms": 0
     },
     "Vault Journal": {
       "status": "completed",
-      "last_built": "2026-09-15T22:32:34.745831+09:00",
+      "last_built": "2026-10-03T15:36:35.349532+09:00",
       "expected_T_min": 30,
-      "items": 33,
+      "items": 0,
       "duration_ms": 0
     },
     "News Research": {
       "status": "completed",
-      "last_built": "2026-09-15T22:30:16.588775+09:00",
+      "last_built": "2026-09-29T22:25:31.774511+09:00",
       "expected_T_min": 30,
-      "items": 140,
-      "duration_ms": 2471
+      "items": 180,
+      "duration_ms": 3646
     },
     "Translator": {
       "status": "completed",
-      "last_built": "2026-09-15T22:30:19.075694+09:00",
+      "last_built": "2026-09-29T22:25:35.442620+09:00",
       "expected_T_min": 30,
       "items": 400,
-      "duration_ms": 45713
+      "duration_ms": 101800
     },
     "Publisher": {
       "status": "completed",
-      "last_built": "2026-09-15T22:33:19.610481+09:00",
+      "last_built": "2026-10-03T15:36:35.385038+09:00",
       "expected_T_min": 30,
       "items": 4,
       "duration_ms": 0
     },
     "Trade Manager": {
       "status": "completed",
-      "last_built": "2026-09-15T22:30:15.318848+09:00",
+      "last_built": "2026-09-29T22:25:28.319480+09:00",
       "expected_T_min": null,
       "items": 68,
-      "duration_ms": 3
+      "duration_ms": 4
     },
     "Theme Analyst": {
       "status": "completed",
@@ -164,10 +164,10 @@
     },
     "Loop Ledger": {
       "status": "completed",
-      "last_built": "2026-09-15T22:30:15.590683+09:00",
+      "last_built": "2026-10-03T15:36:35.202026+09:00",
       "expected_T_min": 30,
       "items": 2,
-      "duration_ms": 37
+      "duration_ms": 38
     }
   }
 }
