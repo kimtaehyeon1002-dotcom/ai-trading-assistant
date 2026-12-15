@@ -49,15 +49,30 @@ git config core.hooksPath .githooks
 CI에도 동일 검사(`.github/actions/guard-plaintext`)가 최종 방어선으로 걸려 있다(로컬 훅은
 클론마다 수동 설치라 누락될 수 있고, github-actions bot 커밋은 훅을 거치지 않기 때문).
 
+## 키 연결 (한 번에)
+모든 키의 목록은 `config/secrets_registry.py` 하나에만 있다(용도·발급처·필요 위치·형식 검사).
+`.env.example`도 여기서 생성된다. 값은 어떤 명령도 화면에 출력하지 않는다.
+
+```bash
+cp .env.example .env                       # 값 채우기(.env는 커밋되지 않음)
+python scripts/keys.py status              # 로컬·GitHub 어디에 무엇이 비었는지
+python scripts/keys.py push                # GitHub Secrets 일괄 등록 미리보기(형식 오류는 건너뜀)
+python scripts/keys.py push --apply        # 실제 등록 — gh 로그인 필요, 값은 표준입력으로 전달
+```
+
+`[예정]` 키(키움 REST·공공데이터포털·채권 목록)는 미리 넣어 두면 해당 단계 구현 시 바로 연결된다.
+새 키를 코드나 워크플로에 쓰면 레지스트리에도 등록해야 한다 — `tests/test_secrets_registry.py`가 강제한다.
+
 ## Kiwoom (매매일지 자동 기록)
 키움 OpenAPI+ OCX는 **Windows 32-bit Python + KOA Studio** 설치 환경 필요.
 `run_desktop.bat`(또는 `python -m app.main`) → 로그인 → 동기화 → `data/trades/trades.json` 갱신
 → 「커밋+푸시(배포)」 버튼 → push가 trades workflow를 트리거해 대시보드 재생성.
 
-## Asset/Portfolio 자산 수집 (데스크톱 전용)
-4계좌(키움 · 한투 위탁 · 한투 ISA · BYBIT) 잔고 수집은 **데스크톱에서만** 실행한다 —
-계좌 자격증명과 평문 자산 원장을 CI에 두지 않기 위한 결정이다(design/21 §281). GitHub Actions에는
-자산 워크플로가 없고, 데스크톱이 만든 암호문(`docs/data/asset/assets.enc.json`)만 push된다.
+## Asset/Portfolio 자산 수집
+> 2026-12 방향 재설정으로 **클라우드 운영이 기본**이다 — KIS·BYBIT는 `asset.yml`(GitHub Actions)이
+> 수집하고, 키움 OCX만 데스크톱 전용으로 남는다(키움 REST 전환 후 해소, design/29). 아래는 데스크톱
+> 수집 절차이며, 키 등록은 위 「키 연결」을 따른다. 발행물은 어느 경로든 암호문
+> (`docs/data/asset/assets.enc.json`)뿐이다.
 
 1. `.env.example`을 `.env`로 복사하고 값을 채운다(`.env`는 gitignore 대상 — 절대 커밋되지 않는다).
    - `ASSET_PASSPHRASE` = 게이트 비밀번호 겸 암호화 키. 바꾸면 데스크톱에서 재발행해야 한다.
