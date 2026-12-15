@@ -1,0 +1,80 @@
+/* 자산관리 대시보드 디자인 시스템 — generated from tokens.json */
+:root, [data-theme="black"] {
+  --surface-sunken: #030304;
+  --surface-base: #060709;
+  --surface-card: #0c0d10;
+  --surface-card-hover: #121417;
+  --surface-elevated: #191b1e;
+  --surface-selected: rgba(204, 209, 218, 0.05);
+  --border-subtle: #1d1f23;
+  --border-default: #2e3036;
+  --border-strong: #71747c;
+  --text-primary: #e9ebef;
+  --text-secondary: #adb1b9;
+  --text-tertiary: #858992;
+  --text-disabled: #4a4d53;
+  --text-inverse: #060709;
+  --brand-primary: #d381d8;
+  --brand-primary-hover: #e19ae5;
+  --brand-primary-pressed: #bf6fc4;
+  --on-brand: #060709;
+  --support-platinum: #ccd1da;
+  --market-up: #f35863;
+  --market-down: #4a9cf1;
+  --market-flat: var(--text-secondary);
+  --status-success: #5bc99e;
+  --status-warning: #eaa350;
+  --status-danger: #e95079;
+  --status-info: #7cbbdb;
+  --currency-krw: #9bb1de;
+  --currency-usd: #7abfbf;
+  --currency-jpy: #9abd92;
+  --currency-eur: #c6ae7e;
+  --chart-series-1: var(--currency-krw);
+  --chart-series-2: var(--currency-usd);
+  --chart-series-3: var(--currency-jpy);
+  --chart-series-4: var(--currency-eur);
+  --chart-neutral-1: var(--text-primary);
+  --chart-neutral-2: var(--text-secondary);
+  --chart-neutral-3: var(--text-tertiary);
+  --chart-neutral-4: var(--border-strong);
+  --chart-series-other: #7d8086;
+  --focus-ring-color: var(--support-platinum);
+  --overlay-scrim: rgba(3, 3, 4, 0.8);
+  --skeleton-base: #191b1e;
+  --skeleton-highlight: #24262b;
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-card: 6px;
+  --radius-control: 4px;
+  --radius-inner: 2px;
+  --radius-badge: 999px;
+  --layout-header-height: 44px;
+  --layout-panel-head: 36px;
+  --layout-row-height: 32px;
+  --layout-content-max: 1440px;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+.display { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 600; }
+.h1 { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 600; }
+.h3 { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 600; }
+.body { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
+.caption { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 400; }
+.overline { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.06em; }
+.num-display { font-family: var(--font-sans); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; }
+.num-lg { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; }
+.num-md { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 500; }
+.num-sm { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 500; }
+.code { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 400; }
