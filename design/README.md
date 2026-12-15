@@ -36,7 +36,7 @@
 | 21 | [데이터 요구 명세](21-data-requirements.md) | Envelope 11필드 표준, 페이지×컴포넌트 데이터 매핑, 수집기 15종, 산출 JSON 16경로, Actions 스케줄(Yahoo 호출 예산 분리), 신선도 4상태 실측표, 프라이버시(자산 평문 로컬 전용 + 암호문 발행) |
 | 22 | [기술 아키텍처](22-architecture.md) | strangler fig 공존 전략(v1 동결 + base_v2/tokens.css 신설), 목표 파일 트리, URL 설계, 클라이언트 JS 모듈 계약(freshness/updown/hub/tabs/search), build.py 레지스트리, 자산 암호화 파이프라인 |
 | 29 | [다통화·채권 자산 관리](29-multi-currency-bonds.md) | **2026-12 초안** — 원·달러·엔·유로 4통화, 한·미·일·독 국채 금리, 보유 채권(ETF·장내·장외·해외) 수집·평가, 암호화 이력, 공개 저장소 전제의 보안 위협 9종과 대응 |
-| 30 | [옵시디언 데이터센터(TH_DATA)](30-obsidian-vault.md) | **2026-12 초안 v2** — 시장·거시·종목 데이터의 원본을 vault에: 원천 CSV(70_Data)·카탈로그·대상 노트(60_Market, Bases)·기록(10_Journal)·관제(00_Home·상태판). 사이트·옵시디언·AI가 vault에서 꺼내 씀. 자산 잔고는 제외 |
+| 30 | [판단 원장 중심 운영 구조](30-obsidian-vault.md) | **2026-12 v3** — 저장소 3개(공개·TH_DATA·비공개 실행), 데이터센터(재료만), 판단 원장(결정·스냅샷·자동 채점), 단계적 자율 실행(모드 0~3, 한도·STOP·자동 강등), 관리자 할 일 4가지 |
 
 핵심 정본 결정 (3문서 공통):
 - **자산 평문 스냅샷은 커밋 금지** — `data/snapshots/` .gitignore 등재 + pre-commit/CI 이중 가드. 발행물은 암호문(`assets.enc.json`) 단독.
