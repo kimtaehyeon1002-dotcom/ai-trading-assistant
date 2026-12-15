@@ -92,11 +92,5 @@
 {% block scripts %}
 <script src="{{ root }}/static/js/tabs.js?v={{ asset_v() }}" defer></script>
 <script src="{{ root }}/static/js/news-radar.js?v={{ asset_v() }}" defer></script>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    if (window.TATabs) window.TATabs.init("news", "{{ default_tab }}");
-    // 탭 초기화 뒤에 걸어야 활성 패널 기준 빈 상태 판정이 맞는다(순서 의존)
-    if (window.TANewsRadar) window.TANewsRadar.init();
-  });
-</script>
+<script src="{{ root }}/static/js/news-init.js?v={{ asset_v() }}" data-default-tab="{{ default_tab }}" defer></script>
 {% endblock %}

@@ -12,7 +12,6 @@
    {% if item.key == active %}aria-current="page"{% endif %} title="{{ item.label }}">
   <span class="v2-nav__icon" aria-hidden="true">{{ item.icon }}</span>
   <span class="v2-nav__label">{{ item.label }}</span>
-  {% if locked %}<span class="v2-nav__lock" aria-hidden="true">🔒</span>{% endif %}
 </a>
 {% endmacro %}
 
@@ -25,15 +24,14 @@
 <div class="v2-nav-scrim" data-nav-close hidden></div>
 <nav class="v2-drawer" id="v2-drawer" aria-label="주 메뉴">
   <div class="v2-drawer__logo">
-    <span class="v2-drawer__mark" aria-hidden="true">📈</span>
+    <span class="v2-drawer__mark" aria-hidden="true"></span>
     <span class="v2-drawer__name">{{ site.title }}</span>
   </div>
   <div class="v2-nav">
-    {{ nav_item({"key": "launcher", "label": "홈", "href": "/index.html", "icon": "⌂"}, root, nav.active) }}
     {% for item in nav.main_items %}
     {{ nav_item(item, root, nav.active) }}
     {% endfor %}
-    <div class="v2-nav__divider"></div>
+    {% if nav.locked_items %}<div class="v2-nav__divider"></div>{% endif %}
     {% for item in nav.locked_items %}
     {{ nav_item(item, root, nav.active, locked=True) }}
     {% endfor %}
@@ -84,47 +82,30 @@
 </nav>
 {% endmacro %}
 
+{#
+  상단 바 — design/00-design-system.md §12-1 TopBar. 44px 한 줄: 브랜드 마크 · 탭 · (빈칸) · 페이지 슬롯.
+  현재 페이지는 aria-current="page" → 글자 text-primary + 오키드 밑줄 2px(CSS). 탭 글자를 색으로 칠하지 않는다.
+  종목·뉴스 검색과 듀얼 시계는 시장 정보용이라 2026-12 재설정에서 뺐다(옵시디언으로 이관).
+#}
 {% macro header(nav, root='.') %}
-{% set _all = (nav.main_items | list) + (nav.locked_items | list) + [nav.settings_item] %}
-{% set _label = _all | selectattr('key', 'equalto', nav.active) | map(attribute='label') | first %}
+{% set _tabs = (nav.main_items | list) + (nav.locked_items | list) + [nav.settings_item] %}
 <header class="v2-header">
   <button type="button" class="v2-navtoggle" data-nav-toggle aria-label="메뉴 열기" aria-expanded="false" aria-controls="v2-drawer">
     <span class="v2-navtoggle__bars" aria-hidden="true"></span>
   </button>
-
-  {# 브랜드 마크가 런처로 돌아가는 유일한 상시 통로다 — 좌측 레일을 없앤 이상 이 링크가 없으면
-     하위 페이지에서 첫 화면으로 갈 방법이 사라진다. #}
-  <a class="v2-header__brand" href="{{ root }}/index.html" aria-label="홈(런처)로 이동">
-    <span class="v2-header__brand-mark" aria-hidden="true">◈</span>
+  <a class="v2-header__brand" href="{{ root }}/asset/index.html" aria-label="자산 화면으로 이동">
+    <span class="v2-header__brand-mark" aria-hidden="true"></span>
     <span class="v2-header__brand-name">{{ site.title }}</span>
   </a>
-
-  {# 가로 내비 — 하위 페이지끼리 런처를 거치지 않고 오갈 수 있어야 한다. 좁아지면 CSS가 감춘다. #}
   <nav class="v2-topnav" aria-label="섹션">
-    {% for item in nav.main_items %}
+    {% for item in _tabs %}
     <a class="v2-topnav__item" href="{{ root }}{{ item.href }}"
        {% if item.key == nav.active %}aria-current="page"{% endif %}>
-      <span class="v2-topnav__icon" aria-hidden="true">{{ item.icon }}</span>
-      <span class="v2-topnav__label">{{ item.label }}</span>
-    </a>
-    {% endfor %}
-    {% for item in nav.locked_items %}
-    <a class="v2-topnav__item v2-topnav__item--locked" href="{{ root }}{{ item.href }}"
-       {% if item.key == nav.active %}aria-current="page"{% endif %}>
-      <span class="v2-topnav__icon" aria-hidden="true">{{ item.icon }}</span>
       <span class="v2-topnav__label">{{ item.label }}</span>
     </a>
     {% endfor %}
   </nav>
-
-  <div class="v2-header__context" hidden>{{ _label }}</div>
-  <div class="v2-header__search" role="search">
-    <input type="text" class="v2-header__search-input" data-search-input autocomplete="off"
-           placeholder="검색" aria-label="종목·뉴스·페이지 검색">
-    <kbd class="v2-header__search-kbd">Ctrl K</kbd>
-    <div class="v2-search-results" data-search-results hidden></div>
-  </div>
-  <div class="v2-header__clock"></div>
-  <a class="v2-header__settings" href="{{ root }}{{ nav.settings_item.href }}" aria-label="Settings">⚙</a>
+  <span class="v2-header__spacer"></span>
+  <div class="v2-header__slot" data-header-slot></div>
 </header>
 {% endmacro %}

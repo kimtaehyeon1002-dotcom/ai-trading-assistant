@@ -55,7 +55,7 @@ TIMEZONE = ZoneInfo(os.getenv("TZ_NAME", "Asia/Seoul"))
 
 # ── 사이트 메타 ──
 SITE = {
-    "title": os.getenv("SITE_TITLE", "AI Trading Assistant"),
+    "title": os.getenv("SITE_TITLE", "자산관리"),
     "author": os.getenv("SITE_AUTHOR", "kimtaehyeon"),
     "base_url": os.getenv("SITE_BASE_URL", ""),
 }

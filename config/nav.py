@@ -18,34 +18,30 @@ class NavItem:
     locked: bool = False  # True면 사이드바에 자물쇠 표기(Asset/Portfolio)
 
 
-# 상단 일반 메뉴 6개 + 디바이더 + 잠금 그룹 2개 (design/00 §6-1)
-# icon은 방사형 런처와 헤더 내비에서 각 섹션을 식별하는 1차 수단이다. 비워 두지 않는다.
+# 2026-12 방향 재설정(자산관리 중심, design/00-design-system.md): 상단 탭은 자산·포트폴리오·
+# 매매일지 세 개 + 설정이다. 시장 정보 페이지(Morning·Macro·News·Stock·Financials·TA)는 내비에서
+# 내렸다 — 해당 정보는 옵시디언(TH_DATA) 자동 기록으로 옮기는 중이며(재정비 3단계), 그때까지
+# 페이지 자체는 기존 URL에 남는다.
 #
-# Asset·Portfolio는 **Private 하나로 묶는다**. 둘 다 같은 패스프레이즈 게이트 뒤에 있고
-# (design/08 §1 세션 공유) 같은 암호문을 읽는, 사용자 입장에서 하나의 영역이기 때문이다.
-# 진입점은 Asset이고 두 화면은 페이지 안에서 서로 오간다.
+# Asset·Portfolio는 같은 패스프레이즈 게이트 뒤에 있고(design/08 §1 세션 공유) 같은 암호문을 읽는다.
+# locked=True는 게이트 표시용이다(탭 자체는 일반 탭과 같은 줄에 둔다).
 MAIN_ITEMS: tuple[NavItem, ...] = (
-    NavItem("morning", "Morning Report", "/morning/index.html", icon="◈"),
-    NavItem("macro", "Macroeconomics", "/macro/index.html", icon="◎"),
-    NavItem("news", "News", "/news/index.html", icon="▤"),
-    NavItem("stock", "Stock", "/stock/index.html", icon="▦"),
-    NavItem("financials", "Financial Statements", "/financials/index.html", icon="▥"),
-    NavItem("ta", "Technical Analysis", "/ta/index.html", icon="◨"),
+    NavItem("asset", "자산", "/asset/index.html", icon="◆", locked=True),
+    NavItem("portfolio", "포트폴리오", "/portfolio/index.html", icon="◇", locked=True),
+    NavItem("trades", "매매일지", "/trades/index.html", icon="▤"),
 )
-LOCKED_ITEMS: tuple[NavItem, ...] = (
-    NavItem("private", "Private", "/asset/index.html", icon="◆", locked=True),
-)
+LOCKED_ITEMS: tuple[NavItem, ...] = ()
 
-# Private 안에서 오가는 두 화면 — 페이지 내부 서브탭이 소비한다(내비 최상위에는 노출하지 않는다).
+# Private 안에서 오가는 두 화면 — 페이지 내부 서브탭이 소비한다.
 PRIVATE_VIEWS: tuple[NavItem, ...] = (
-    NavItem("asset", "Asset", "/asset/index.html", icon="◆", locked=True),
-    NavItem("portfolio", "Portfolio", "/portfolio/index.html", icon="◇", locked=True),
+    NavItem("asset", "자산", "/asset/index.html", icon="◆", locked=True),
+    NavItem("portfolio", "포트폴리오", "/portfolio/index.html", icon="◇", locked=True),
 )
 
 # 하단 영역(design/00 §6-5)
-SETTINGS_ITEM = NavItem("settings", "Settings", "/settings/index.html", icon="⚙")
+SETTINGS_ITEM = NavItem("settings", "설정", "/settings/index.html", icon="⚙")
 
-# 런처(첫 화면) — 어떤 섹션도 활성이 아니다.
+# 첫 화면(docs/index.html) — 자산 페이지로 넘기기만 한다. 어떤 섹션도 활성이 아니다.
 LAUNCHER_KEY = "launcher"
 
 
