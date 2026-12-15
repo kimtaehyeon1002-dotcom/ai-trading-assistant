@@ -1,6 +1,6 @@
-"""워커 실행 기록 — AI Office의 데이터원(사실만: 상태/시간/건수/에러. 지능 시뮬레이션 금지).
+"""워커 실행 기록 — runlog.json·Settings ④ 신선도 안내의 데이터원(사실만: 상태/시간/건수/에러. 지능 시뮬레이션 금지).
 
-빌드 프로세스 동안 in-memory로 쌓고, generators/ai_office 가 이전 기록(runlog.json)과
+빌드 프로세스 동안 in-memory로 쌓고, generators/freshness_meta 가 이전 기록(runlog.json)과
 병합해 발행한다. 상태 어휘: completed | error | skipped (정적 사이트라 running은 기록 불가).
 """
 from __future__ import annotations

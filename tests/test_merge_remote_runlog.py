@@ -83,7 +83,7 @@ def test_other_top_level_keys_are_preserved(monkeypatch, local):
 
 def test_show_returns_none_for_bad_ref(tmp_path):
     """_show는 예외가 아니라 None으로 실패를 알린다(호출부가 배포를 계속할 수 있게)."""
-    assert M._show("no-such-ref-xyz", "docs/ai-office/runlog.json", tmp_path) is None
+    assert M._show("no-such-ref-xyz", "docs/data/meta/runlog.json", tmp_path) is None
 
 
 def test_malformed_remote_json_is_ignored(monkeypatch, local):

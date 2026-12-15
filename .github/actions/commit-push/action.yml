@@ -78,7 +78,7 @@ runs:
             # 예외 — runlog.json은 재빌드로 복원되지 않는 누적 원장이라 위 규칙을 그대로 적용하면
             # 원격(다른 워크플로·데스크톱)이 기록한 워커가 사라진다. 시각 기준으로 되살린다.
             python -m scripts.merge_remote_runlog --ref "origin/$BRANCH" || true
-            git add docs/ai-office/runlog.json 2>/dev/null || true
+            git add docs/data/meta/runlog.json 2>/dev/null || true
             git diff --cached --quiet || git commit --amend --no-edit
             if git push; then
               exit 0

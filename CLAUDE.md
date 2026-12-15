@@ -11,7 +11,6 @@
 ```bash
 .venv/Scripts/python.exe -m pytest -q                 # 항상
 .venv/Scripts/python.exe build.py <영향받는 타깃>       # 파이프라인·생성기 변경
-.venv/Scripts/python.exe -m scripts.health_probe --no-gh   # SLO·센서 변경
 ```
 
 - **발행물(HTML/CSS)을 바꿨으면** 브라우저로 실제 렌더를 본다. "빌드가 통과했다"는 렌더 확인이 아니다.
@@ -59,15 +58,7 @@ cd /tmp/cand && python -c "import build, generators.pipelines" && python -m pyte
 - **`TH_DATA`는 별도 저장소**(Obsidian vault, private). 형제 폴더로 존재하며 CI는 듀얼 checkout한다.
 - **main 직접 커밋**이 이 저장소의 운용 방식이다. 봇이 30~60분마다 커밋하므로 장수 브랜치는 만들지 않는다.
 - **`docs/`는 전부 생성물**이다. 충돌하면 재생성하면 되므로 원격판을 받아들여도 된다.
-  단 **`docs/ai-office/runlog.json`은 예외** — CI와 데스크톱이 공유하는 누적 원장이라
+  단 **`docs/data/meta/runlog.json`은 예외** — CI와 데스크톱이 공유하는 누적 원장이라
   덮어쓰면 상대 기록이 사라진다. `scripts/merge_remote_runlog`로 병합한다.
 - **자산 절대금액은 절대 커밋하지 않는다**(design/20 Phase 8). 발행물은 암호문 단독.
 - **설계가 정본이다** — `design/20`~`design/27`. 코드와 문서가 다르면 그게 이슈다.
-
-## 루프 시스템 (design/26)
-
-- 런타임 기준은 `config/slo.py`, 코드 품질 기준은 `config/audit_rubric.py`.
-  **크론을 바꾸면 SLO의 `max_age_*`도 함께 바꾼다** — 안 그러면 정책이 곧 오탐이 된다.
-- 발견한 문제는 `utils/ledger.record()`로 원장에 남긴다. 문제점·원인·해결방법·성능향상·부작용
-  5필드가 강제된다 — 해결방법 없는 지적은 기록할 수 없다.
-- `tier="desktop"` 이슈는 클라우드에서 검증이 불가능하므로 **고치려 들지 않는다**. 관측·보고만 한다.

@@ -49,7 +49,6 @@ def test_v2_css_and_html_have_zero_hex():
         ROOT / "templates" / "pages" / "portfolio.html",
         ROOT / "templates" / "_macros_v2" / "gate.html",
         ROOT / "templates" / "pages" / "settings.html",
-        ROOT / "templates" / "pages" / "ai_office_v2.html",
     ]
     for path in targets:
         text = path.read_text(encoding="utf-8")
