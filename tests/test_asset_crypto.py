@@ -34,10 +34,27 @@ def test_envelope_uses_fresh_salt_and_iv_each_call():
 def test_envelope_records_owasp_iteration_count():
     envelope = encrypt({"x": 1}, "pass")
     assert envelope["iterations"] == PBKDF2_ITERATIONS
-    assert PBKDF2_ITERATIONS >= 210_000
+    assert PBKDF2_ITERATIONS >= 600_000
 
 
 def test_envelope_has_no_plaintext_leak_in_json_keys():
     """직렬화된 envelope 자체에 평문 필드명이 없어야 한다(암호문 blob 하나뿐)."""
     envelope = encrypt({"total_assets": 999999999}, "pass")
     assert set(envelope.keys()) == {"salt", "iv", "iterations", "ciphertext"}
+
+
+def test_old_210k_envelope_still_decrypts():
+    """상향 이전(210,000회)에 발행된 봉투도 계속 풀린다 — 반복 횟수는 봉투에 실려 다닌다(design/29 S2)."""
+    import base64
+    import os
+
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    from utils import crypto
+
+    salt, iv = os.urandom(16), os.urandom(12)
+    key = crypto._derive_key("pass", salt, 210_000)
+    ct = AESGCM(key).encrypt(iv, b'{"x": 1}', None)
+    env = {"salt": base64.b64encode(salt).decode(), "iv": base64.b64encode(iv).decode(),
+           "iterations": 210_000, "ciphertext": base64.b64encode(ct).decode()}
+    assert decrypt(env, "pass") == {"x": 1}

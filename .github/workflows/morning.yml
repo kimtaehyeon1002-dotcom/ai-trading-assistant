@@ -26,15 +26,15 @@ jobs:
     env:
       TZ_NAME: Asia/Seoul
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0 — 커밋 고정(design/29 S5)
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0 — 커밋 고정(design/29 S5)
         # TH_DATA(Obsidian vault, private) 브릿지 — 토큰 미설정/만료여도 Pages 빌드는 계속
         continue-on-error: true
         with:
           repository: kimtaehyeon1002-dotcom/TH_DATA
           token: ${{ secrets.TH_DATA_TOKEN }}
           path: TH_DATA
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0 — 커밋 고정(design/29 S5)
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
