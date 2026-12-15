@@ -134,18 +134,38 @@ def test_freshness_meta_reads_runlog_workers(tmp_path, monkeypatch):
     from generators import freshness_meta
     from utils.jsonio import load_json
 
-    fake_docs = tmp_path / "docs"
-    (fake_docs / "ai-office").mkdir(parents=True)
-    (fake_docs / "ai-office" / "runlog.json").write_text(
+    meta = tmp_path / "docs" / "data" / "meta"
+    meta.mkdir(parents=True)
+    (meta / "runlog.json").write_text(
         '{"workers": {"TA Analyst": {"status": "completed", "last_run": "2026-01-01T00:00:00+09:00", '
         '"items": 90, "duration_ms": 120}}}',
         encoding="utf-8",
     )
-    monkeypatch.setattr(freshness_meta, "DOCS_DIR", fake_docs)
+    monkeypatch.setattr(freshness_meta, "RUNLOG_PATH", meta / "runlog.json")
+    monkeypatch.setattr(freshness_meta, "FRESHNESS_PATH", meta / "freshness.json")
     freshness_meta.generate()
 
-    out = load_json(fake_docs / "data" / "meta" / "freshness.json", default=None)
+    out = load_json(meta / "freshness.json", default=None)
     assert out is not None
     assert out["sources"]["TA Analyst"]["status"] == "completed"
     assert out["sources"]["TA Analyst"]["expected_T_min"] == 24 * 60
     assert out["sources"]["TA Analyst"]["items"] == 90
+
+
+def test_freshness_meta_persists_this_run_on_top_of_previous(tmp_path, monkeypatch):
+    """AI Office 제거(2026-12) 후 runlog 누적은 freshness_meta 몫 — 이전 기록 보존 + 이번 실행 덮어쓰기."""
+    from generators import freshness_meta
+    from utils import runlog
+    from utils.jsonio import load_json
+
+    path = tmp_path / "runlog.json"
+    path.write_text('{"workers": {"Old": {"status": "completed", "last_run": "2026-01-01T00:00:00+09:00"},'
+                    ' "Publisher": {"status": "error", "last_run": "2026-01-01T00:00:00+09:00"}}}',
+                    encoding="utf-8")
+    monkeypatch.setattr(runlog, "_records", {})
+    runlog.note("Publisher", items=3)
+    merged = freshness_meta.persist_runlog(path)
+
+    assert merged["Old"]["status"] == "completed"
+    assert merged["Publisher"]["status"] == "completed"
+    assert load_json(path, default={})["workers"]["Publisher"]["items"] == 3

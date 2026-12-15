@@ -14,7 +14,7 @@
 
 | # | 문서 | 내용 |
 |---|---|---|
-| 00 | [디자인 시스템](00-design-system.md) | 원칙 5개, 컬러 토큰(등락색 한국 관습 기본 + 글로벌 모드 전환), 타입 스케일, 4pt 스페이싱, 12컬럼 그리드, 사이드바(240px)/헤더(64px) 스펙, 카드 아나토미, 데이터 신선도(stale) 상태 시스템, 접근성 |
+| 00 | [디자인 시스템](00-design-system.md) | **2026-12-15 개편** — 쿨 블랙 바탕 + 오키드 강조 하나, 1px 선으로 나뉜 패널, 13px 밀도, 통화 4색·무채 범주색, 컴포넌트 12종. 값 원본은 `system/tokens.json` |
 | 01 | [Dashboard](01-dashboard.md) | Morning Report Hero 카드 + 한국/미국 지수 + 핵심뉴스 + 오늘 일정. 장전/장중/장후 세션별 상태 변형 |
 | 02 | [Macroeconomics](02-macroeconomics.md) | 미국/한국/환율/채권·금리/원자재/BTC/변동성/경제지표/경제일정 그룹 카드 + 앵커 내비. 야간선물 stale 방지 규칙 적용 지점 |
 | 03 | [News](03-news.md) | 미국시장/한국시장/거시경제/속보 4탭, 중요도·영향시장·한줄요약·출처·시간 표시 체계 |
@@ -35,6 +35,10 @@
 | 20 | [구현 로드맵](20-implementation-roadmap.md) | **Phase 0~9 단계별 계획** — 데이터 계약 → 공존 셸 → TA 파일럿 → 유니버스 확장 → Dashboard/News/Macro 치환 → Stock+Hub+FS+검색 → Asset/Portfolio(암호화) → Settings+v1 은퇴. 각 Phase의 목표/작업/완료기준(DoD)/리스크/롤백 |
 | 21 | [데이터 요구 명세](21-data-requirements.md) | Envelope 11필드 표준, 페이지×컴포넌트 데이터 매핑, 수집기 15종, 산출 JSON 16경로, Actions 스케줄(Yahoo 호출 예산 분리), 신선도 4상태 실측표, 프라이버시(자산 평문 로컬 전용 + 암호문 발행) |
 | 22 | [기술 아키텍처](22-architecture.md) | strangler fig 공존 전략(v1 동결 + base_v2/tokens.css 신설), 목표 파일 트리, URL 설계, 클라이언트 JS 모듈 계약(freshness/updown/hub/tabs/search), build.py 레지스트리, 자산 암호화 파이프라인 |
+| 29 | [다통화·채권 자산 관리](29-multi-currency-bonds.md) | **2026-12 초안** — 원·달러·엔·유로 4통화, 한·미·일·독 국채 금리, 보유 채권(ETF·장내·장외·해외) 수집·평가, 암호화 이력, 공개 저장소 전제의 보안 위협 9종과 대응 |
+| 30 | [판단 원장 중심 운영 구조](30-obsidian-vault.md) | **2026-12 v3** — 저장소 3개(공개·TH_DATA·비공개 실행), 데이터센터(재료만), 판단 원장(결정·스냅샷·자동 채점), 단계적 자율 실행(모드 0~3, 한도·STOP·자동 강등), 관리자 할 일 4가지 |
+| 31 | [작업 분류 — 알고리즘·로컬 에이전트·관리자](31-agent-algorithm-split.md) | **2026-12** — 53개 기능 분류(A 31·L 13·H 9), 경계 규칙 R1~R5(알고리즘은 에이전트 없이 돈다·실행은 알고리즘만), 작업 큐, launchd + `claude -p` 실행 시각표 |
+| — | [미확정 사항](OPEN-DECISIONS.md) | 관리자 결정 대기 목록(구조·자율 매매·공개/보안·자산·운영) + 확인 못 한 사실 |
 
 핵심 정본 결정 (3문서 공통):
 - **자산 평문 스냅샷은 커밋 금지** — `data/snapshots/` .gitignore 등재 + pre-commit/CI 이중 가드. 발행물은 암호문(`assets.enc.json`) 단독.

@@ -57,14 +57,14 @@ def _rate_from_amounts(pnl: float | None, principal: float | None,
         # 계산 재료가 없으면 결측으로 둔다. 스케일을 신뢰할 수 없는 보고값을 그대로
         # 내보내느니 손익률 행을 생략하는 편이 낫다(가짜 값 금지).
         if reported is not None:
-            log.warning("%s: 매입금액 결측으로 손익률 계산 불가 — 보고값(%s)은 스케일 미검증이라 생략", what, reported)
+            # 값은 로그에 싣지 않는다 — 저장소가 공개라 Actions 로그도 공개다(design/29 §7 T2).
+            log.warning("%s: 매입금액 결측으로 손익률 계산 불가 — 스케일 미검증 보고값은 생략", what)
         return None
     computed = round(pnl / principal * 100, 2)
     if reported is not None and abs(computed) > 0.01:
         ratio = reported / computed
         if not 0.5 < ratio < 2.0:
-            log.warning("%s: 보고 손익률 %s vs 계산 %s%% (배율 %.1f배) — 계산값을 채택",
-                        what, reported, computed, ratio)
+            log.warning("%s: 보고 손익률이 계산값과 2배 이상 어긋남 — 계산값을 채택", what)
     return computed
 
 

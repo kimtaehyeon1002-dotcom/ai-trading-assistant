@@ -11,8 +11,10 @@ from tests.conftest import validator_for
 def test_pages_include_all_nav_items():
     pages = search_repository._pages()
     keys = {p["key"] for p in pages}
-    assert {"morning", "macro", "news", "stock", "financials", "ta",
-            "private", "asset", "portfolio", "settings"} <= keys
+    # 내비 목록이 바뀌어도(2026-12 자산 중심 재정비) 내비 항목은 전부 검색 대상이어야 한다.
+    from config import nav
+    expected = {i.key for i in nav.MAIN_ITEMS + nav.LOCKED_ITEMS} | {nav.SETTINGS_ITEM.key}
+    assert expected <= keys
 
 
 def test_stocks_reads_missing_universe_file_as_empty(monkeypatch, tmp_path):

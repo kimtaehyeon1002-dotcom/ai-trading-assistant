@@ -1,5 +1,5 @@
 /*
- * tokens.css — 디자인 토큰 레이어 (design/00 Global Foundation, design/22 §3)
+ * tokens.css — 디자인 토큰 레이어 (정본: design/00-design-system.md, 값 원본: design/system/tokens.json)
  *
  * 2계층 구조:
  *   1) 원시 팔레트(private, --p-*)  — 아래 "PRIMITIVES" 블록 안에만 hex 리터럴이 존재한다.
@@ -7,61 +7,56 @@
  *
  * 로드 순서 계약(design/22 §3-2): tokens.css → base_v2.css → components.css.
  *
- * ── 2026-08-15 "HUD / Violet" 개편 ────────────────────────────────────────
- * 딥 퍼플 + 보라 글로우의 전술 인터페이스(HUD) 룩. 이 계열의 레퍼런스는 대개 파랑(자비스)으로
- * 수렴하는데, 보라로 가면 **파랑 대역이 통째로 비어** 한국 모드 하락색이 브랜드와 충돌하지
- * 않는다 — 미감뿐 아니라 색 예산에서도 유리한 선택이었다(브랜드↔시맨틱 최소 ΔE 17.6).
- * 이전 시안 팔레트는 브랜드↔글로벌상승 ΔE 12.1로 더 빠듯했다. 각진 프레임·코너 브래킷·미세 눈금·
- * 원형 게이지가 형태 언어다. 이전 골드 팔레트를 대체한다.
+ * ── 2026-12-15 "쿨 블랙 · 오키드 · 패널" 개편 ─────────────────────────────
+ * 종전 HUD/Violet(딥 퍼플 + 글로우 + 코너 브래킷)을 대체한다. 바탕은 쿨 블랙(OKLCH 색상각 265°,
+ * 채도 ≤0.014) 하나의 계단이고, 강조는 오키드 하나(화면 면적 3% 이하), 보조는 플래티넘 하나다.
+ * 화면은 떠 있는 카드가 아니라 1px 틈으로 나뉜 패널이라 HUD 장식 토큰(--hud-*)은 **이름만 남기고
+ * 값을 무력화**했다 — 소비처(components.css)를 한 번에 걷어내지 않아도 장식이 사라진다.
  *
- * **차트 시리즈를 범주형에서 순서형(ordinal) 램프로 바꿨다.** 이유는 취향이 아니라 측정이다:
- * 브랜드 시안 + 등락 2색 + 신호 2색을 피하고 나면 색상환에 남는 계열이 보라·연두 **둘뿐**이고,
- * 각 계열 내부는 전부 ΔE 15 미만이었다 — 이 팔레트에서 구분 가능한 범주형 5색은 존재하지 않는다.
- * 색을 더 찾는 대신 인코딩을 바꾼 것이다. 배분 바·비중 구성은 **비중 큰 순으로 정렬된** 데이터라
- * 애초에 순서형이고, 순서형은 단일 색상 명도 램프가 정답이다(순서가 색에 보인다).
- * 램프 실측: 명도 단조 감소, 인접 ΔL 0.078~0.131(하한 0.06), 양 끝 대비 12.51:1 / 2.20:1.
+ * 차트 시리즈는 통화 4색(KRW 슬레이트·USD 청록·JPY 세이지·EUR 샌드, 명도 76·채도 0.07)이다.
+ * 대비 실측(card·card-hover·elevated 중 최소): text-primary 14.5 / secondary 8.0 / tertiary 4.9,
+ * 오키드 6.5, 등락·상태 4.8 이상, on-brand 6.0.
  */
 
 /* ============================== PRIMITIVES (private) ==============================
  * hex 리터럴은 이 블록 안에만 존재해야 한다(R6 린트 대상 — design/00 §2-6, design/20 Phase 1 DoD).
  */
 :root {
-  /* violet-ink(중성) — 딥 퍼플 계단, 어두운 순. 검정 대신 보라기가 도는 잉크라
-     보라 글로우가 배경에 묻히지 않는다. */
-  --p-ink-01: #07050F;  /* sunken */
-  --p-ink-02: #0B0916;  /* base */
-  --p-ink-03: #16122A;  /* card */
-  --p-ink-04: #191430;  /* overlay-panel */
-  --p-ink-05: #1D1836;  /* card-hover */
-  --p-ink-06: #2A2246;  /* border-subtle · 차트 격자선 */
-  --p-ink-07: #241D42;  /* elevated */
-  --p-ink-08: #3D3266;  /* border-default */
-  --p-ink-09: #574A8C;  /* border-strong */
-  --p-ink-10: #9186B8;  /* text-tertiary (5.46:1) */
-  --p-ink-11: #C3B8E0;  /* text-secondary (9.75:1) */
-  --p-ink-12: #F3EEFF;  /* text-primary (16.02:1) */
+  /* cool-black(중성) — OKLCH H265 계단, 어두운 순 */
+  --p-ink-01: #030304;  /* sunken */
+  --p-ink-02: #060709;  /* base · 패널 사이 틈 */
+  --p-ink-03: #0C0D10;  /* card · 패널 */
+  --p-ink-04: #121417;  /* card-hover */
+  --p-ink-05: #191B1E;  /* elevated · 버튼 채움 */
+  --p-ink-06: #1D1F23;  /* border-subtle · 헤어라인 */
+  --p-ink-07: #2E3036;  /* border-default */
+  --p-ink-08: #71747C;  /* border-strong (3.7:1) */
+  --p-ink-09: #4A4D53;  /* text-disabled */
+  --p-ink-10: #858992;  /* text-tertiary (4.9:1) */
+  --p-ink-11: #ADB1B9;  /* text-secondary (8.0:1) */
+  --p-ink-12: #E9EBEF;  /* text-primary (14.5:1) */
+  --p-ink-sk: #24262B;  /* skeleton-highlight */
 
-  /* purple(브랜드) — 자비스류의 파랑을 피한 보라 계열 */
-  --p-purple-01: #8B45D9;  /* pressed */
-  --p-purple-02: #B06BFF;  /* primary (5.54:1) */
-  --p-purple-03: #CB9BFF;  /* hover·글로우 */
+  /* orchid(강조) — OKLCH H325. 브랜드 마크·활성 탭 밑줄·주요 버튼 하나에만. */
+  --p-orchid-01: #BF6FC4;  /* pressed */
+  --p-orchid-02: #D381D8;  /* primary (6.5:1) */
+  --p-orchid-03: #E19AE5;  /* hover */
+  --p-platinum: #CCD1DA;  /* 보조 — 포커스 링·선택 표시 */
 
-  /* 신호 — 전부 card 위 4.5:1 이상 실측. 브랜드 보라와 최소 ΔE 17.6으로 분리된다. */
-  --p-rose-01: #FF4D6D;  /* 상승(한국) / 하락(글로벌) — 5.66:1 */
-  --p-rose-02: #FF7A8A;  /* status.danger */
-  --p-blue-01: #4FA8FF;  /* 하락(한국) — 7.26:1 */
-  --p-mint-01: #2DE0A5;  /* 상승(글로벌) — 10.67:1 */
-  --p-amber-01: #FFB020; /* 주의·지연 — 9.95:1 */
-  --p-sky-01: #6FD3FF;   /* status.info */
-  --p-teal-01: #3FDCC8;  /* 해석 레이어 — 브랜드가 보라가 되며 violet 자리를 대신한다 */
+  /* 신호 — 전부 card 위 4.5:1 이상 */
+  --p-red-01: #F35863;    /* 상승(한국) / 하락(글로벌) */
+  --p-red-02: #E95079;    /* status.danger — ⚠ 병기 필수 */
+  --p-blue-01: #4A9CF1;   /* 하락(한국) */
+  --p-green-01: #5BC99E;  /* 상승(글로벌) · 최신 */
+  --p-amber-01: #EAA350;  /* 지연 */
+  --p-sky-01: #7CBBDB;    /* 안내 */
 
-  /* 차트 순서형 램프 — 비중 큰 순 = 밝은 순. 색상 편차 5°(단일 색상), ΔL 0.112~0.130. */
-  --p-ramp-1: #E7D2FF;
-  --p-ramp-2: #C9A2FF;
-  --p-ramp-3: #A96BEE;
-  --p-ramp-4: #8348C4;
-  --p-ramp-5: #5E2F94;
-  --p-ramp-other: #7A7192;  /* "기타" — 램프 밖 중성. 라벨 병기 필수. */
+  /* 통화 4색 — 명도 76 · 채도 0.07, 오키드·빨강 영역(300°~40°) 회피 */
+  --p-ccy-krw: #9BB1DE;
+  --p-ccy-usd: #7ABFBF;
+  --p-ccy-jpy: #9ABD92;
+  --p-ccy-eur: #C6AE7E;
+  --p-ccy-other: #7D8086;  /* 기타 — 라벨 병기 필수 */
 }
 /* ============================== END PRIMITIVES ============================== */
 
@@ -69,151 +64,157 @@
   /* ── 표면(Surface) ── */
   --surface-base: var(--p-ink-02);
   --surface-card: var(--p-ink-03);
-  --surface-card-hover: var(--p-ink-05);
-  --surface-elevated: var(--p-ink-07);
+  --surface-card-hover: var(--p-ink-04);
+  --surface-elevated: var(--p-ink-05);
   --surface-sunken: var(--p-ink-01);
-  --surface-selected: rgba(176, 107, 255, 0.12);
-  --surface-overlay-panel: var(--p-ink-04);
-  --surface-overlay-panel-hover: var(--p-ink-05);
+  --surface-selected: rgba(204, 209, 218, 0.05);
+  --surface-overlay-panel: var(--p-ink-05);
+  --surface-overlay-panel-hover: var(--p-ink-07);
 
   /* ── 텍스트 ── */
   --text-primary: var(--p-ink-12);
   --text-secondary: var(--p-ink-11);
   --text-tertiary: var(--p-ink-10);
   --text-disabled: var(--p-ink-09);
-  --text-inverse: var(--p-ink-01);   /* 시안 채움 위 글자 — 대비 10.5:1 */
+  --text-inverse: var(--p-ink-02);
+  --on-brand: var(--p-ink-02);
 
-  /* ── 브랜드·액센트 ── */
-  --brand-primary: var(--p-purple-02);
-  --brand-primary-hover: var(--p-purple-03);
-  --brand-primary-pressed: var(--p-purple-01);
+  /* ── 강조·보조 ── */
+  --brand-primary: var(--p-orchid-02);
+  --brand-primary-hover: var(--p-orchid-03);
+  --brand-primary-pressed: var(--p-orchid-01);
+  --support-platinum: var(--p-platinum);
+  /* 종전 액센트 이름 — 소비처 호환용. 새 화면에서는 쓰지 않는다. */
   --accent-yellow: var(--p-amber-01);
-  --accent-violet: var(--p-teal-01);
+  --accent-violet: var(--p-platinum);
 
   /* ── 상태(Semantic) ── */
-  --status-success: var(--p-mint-01);
+  --status-success: var(--p-green-01);
   --status-warning: var(--p-amber-01);
-  --status-danger: var(--p-rose-02);
+  --status-danger: var(--p-red-02);
   --status-info: var(--p-sky-01);
 
-  /* ── 차트 시리즈 = 순서형 램프 ──
-   * 토큰명을 유지해 소비 측(asset.js·portfolio.js) 수정 없이 갈아끼운다. 그 화면들은
-   * 이미 **비중 큰 순으로 정렬**해 배정하므로, 이름만 series일 뿐 실제 의미는 순서다. */
-  --chart-series-1: var(--p-ramp-1);
-  --chart-series-2: var(--p-ramp-2);
-  --chart-series-3: var(--p-ramp-3);
-  --chart-series-4: var(--p-ramp-4);
-  --chart-series-5: var(--p-ramp-5);
-  --chart-series-other: var(--p-ramp-other);
+  /* ── 통화·차트 시리즈 ── */
+  --currency-krw: var(--p-ccy-krw);
+  --currency-usd: var(--p-ccy-usd);
+  --currency-jpy: var(--p-ccy-jpy);
+  --currency-eur: var(--p-ccy-eur);
+  --chart-series-1: var(--currency-krw);
+  --chart-series-2: var(--currency-usd);
+  --chart-series-3: var(--currency-jpy);
+  --chart-series-4: var(--currency-eur);
+  --chart-series-5: var(--p-ink-10);
+  --chart-series-other: var(--p-ccy-other);
+  /* 통화가 아닌 범주(계좌·종목) — 무채 4단계. 통화색을 빌려 쓰면 "키움 = 엔화"처럼 오독된다. */
+  --chart-neutral-1: var(--p-ink-12);
+  --chart-neutral-2: var(--p-ink-11);
+  --chart-neutral-3: var(--p-ink-10);
+  --chart-neutral-4: var(--p-ink-08);
 
   /* ── 보더·포커스·스켈레톤·오버레이·라이브 ── */
   --border-subtle: var(--p-ink-06);
-  --border-default: var(--p-ink-08);
-  --border-strong: var(--p-ink-09);
-  --focus-ring-color: var(--p-purple-03);
-  --focus-ring-width: 2px;
-  --focus-ring-offset: 2px;
-  --skeleton-base: var(--p-ink-06);
-  --skeleton-highlight: var(--p-ink-08);
-  --overlay-scrim: rgba(5, 3, 12, 0.78);
-  --overlay-gate: rgba(5, 3, 12, 0.6);
-  --badge-live: var(--p-purple-03);
+  --border-default: var(--p-ink-07);
+  --border-strong: var(--p-ink-08);
+  --focus-ring-color: var(--p-platinum);
+  --focus-ring-width: 1px;
+  --focus-ring-offset: 1px;
+  --skeleton-base: var(--p-ink-05);
+  --skeleton-highlight: var(--p-ink-sk);
+  --overlay-scrim: rgba(3, 3, 4, 0.8);
+  --overlay-gate: rgba(3, 3, 4, 0.6);
+  --badge-live: var(--p-green-01);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.55);
 
-  /* ── HUD 전용 ──
-   * 글로우는 "값이 살아 있다"는 신호로만 쓴다. 모든 요소를 빛나게 하면 위계가 사라진다. */
-  --hud-glow: 0 0 12px rgba(176, 107, 255, 0.45);
-  --hud-glow-soft: 0 0 8px rgba(176, 107, 255, 0.22);
-  --hud-line: rgba(176, 107, 255, 0.55);   /* 코너 브래킷·눈금 레일 */
-  --hud-line-dim: rgba(176, 107, 255, 0.22);
-  --hud-scanline: rgba(176, 107, 255, 0.035); /* 패널 배경 미세 주사선 */
-  --hud-glow-color: rgba(176, 107, 255, 0.35); /* 코너 브래킷 그림자 등 단색 글로우 */
-  --hud-bevel: 12px;                       /* 각진 모서리 컷 크기 */
+  /* ── HUD 장식 — 무력화(2026-12-15). 이름은 소비처 호환용으로만 남는다. ── */
+  --hud-glow: none;
+  --hud-glow-soft: none;
+  --hud-line: transparent;
+  --hud-line-dim: transparent;
+  --hud-scanline: transparent;
+  --hud-glow-color: transparent;
+  --hud-bevel: 0px;
 
   /* ── 신선도 ── */
   --freshness-delayed: var(--status-warning);
-  --freshness-stale-text: var(--text-secondary);
-  --freshness-stale-badge: rgba(255, 176, 32, 0.14);
-  --freshness-closed-text: var(--text-primary);
+  --freshness-stale-text: var(--text-tertiary);
+  --freshness-stale-badge: transparent;
+  --freshness-closed-text: var(--text-secondary);
 
   /* ── FS 판정 배지 ── */
-  --fs-judgment-good-bg: rgba(45, 224, 165, 0.14);
-  --fs-judgment-caution-bg: rgba(255, 176, 32, 0.14);
+  --fs-judgment-good-bg: var(--surface-elevated);
+  --fs-judgment-caution-bg: var(--surface-elevated);
 
-  /* ── 타이포그래피 ──
-   * HUD의 기술 라벨감은 대문자 + 넓은 자간에서 나온다(overline 계열). 본문은 그대로 읽기 쉽게.
-   * 숫자는 Inter 고정폭 — 자릿수 정렬이 "정밀 계기"의 인상을 만든다. */
-  --font-kr: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-num: "Inter", "Roboto", var(--font-kr);
+  /* ── 타이포그래피 — 13px 기준 밀도. 굵기는 400·500·600만. ── */
+  --font-kr: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-kr);
+  --font-num: var(--font-kr);   /* 숫자도 Pretendard + tabular-nums */
   --font-mono: "JetBrains Mono", "Consolas", "SFMono-Regular", monospace;
-  --type-display-size: 32px; --type-display-weight: 700; --type-display-lh: 40px;
-  --type-h1-size: 24px; --type-h1-weight: 700; --type-h1-lh: 32px;
-  --type-h2-size: 20px; --type-h2-weight: 600; --type-h2-lh: 28px;
-  --type-h3-size: 15px; --type-h3-weight: 600; --type-h3-lh: 22px;
-  --type-body-size: 14px; --type-body-weight: 400; --type-body-lh: 22px;
+  --type-display-size: 24px; --type-display-weight: 600; --type-display-lh: 32px;
+  --type-h1-size: 17px; --type-h1-weight: 600; --type-h1-lh: 24px;
+  --type-h2-size: 15px; --type-h2-weight: 600; --type-h2-lh: 22px;
+  --type-h3-size: 13px; --type-h3-weight: 600; --type-h3-lh: 20px;
+  --type-body-size: 13px; --type-body-weight: 400; --type-body-lh: 20px;
   --type-body-strong-weight: 600;
-  --type-caption-size: 12px; --type-caption-weight: 400; --type-caption-lh: 18px;
-  --type-overline-size: 10px; --type-overline-weight: 600; --type-overline-lh: 14px; --type-overline-tracking: 1.4px;
-  --type-num-display-size: clamp(30px, 7vw, 46px); --type-num-display-weight: 700; --type-num-display-lh: 1.14;
-  --type-num-lg-size: 24px; --type-num-lg-weight: 600; --type-num-lg-lh: 32px;
-  --type-num-md-size: 16px; --type-num-md-weight: 500; --type-num-md-lh: 24px;
-  --type-num-sm-size: 13px; --type-num-sm-weight: 500; --type-num-sm-lh: 20px;
-  --type-num-xs-size: 12px; --type-num-xs-weight: 500; --type-num-xs-lh: 16px;
+  --type-caption-size: 11px; --type-caption-weight: 400; --type-caption-lh: 16px;
+  --type-overline-size: 11px; --type-overline-weight: 500; --type-overline-lh: 16px; --type-overline-tracking: 0.06em;
+  --type-num-display-size: 32px; --type-num-display-weight: 600; --type-num-display-lh: 40px;
+  --type-num-lg-size: 20px; --type-num-lg-weight: 600; --type-num-lg-lh: 28px;
+  --type-num-md-size: 13px; --type-num-md-weight: 500; --type-num-md-lh: 20px;
+  --type-num-sm-size: 11px; --type-num-sm-weight: 500; --type-num-sm-lh: 16px;
+  --type-num-xs-size: 11px; --type-num-xs-weight: 500; --type-num-xs-lh: 16px;
 
   /* ── 스페이싱 ── */
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
   --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
 
-  /* ── 라운드 — HUD는 각지다. 둥근 모서리는 배지·점에만 남긴다. ── */
+  /* ── 라운드 — 패널 0, 떠 있는 면 6, 컨트롤 4, 칩 2 ── */
   --radius-card: 0px;
-  --radius-control: 2px;
+  --radius-pop: 6px;
+  --radius-control: 4px;
   --radius-badge: 999px;
-  --radius-inner: 0px;
+  --radius-inner: 2px;
 
-  /* ── 레이아웃 그리드 ── */
+  /* ── 레이아웃 ── */
   --layout-sidebar-width: 240px;
   --layout-sidebar-collapsed: 64px;
-  --layout-header-height: 64px;
-  --layout-content-max: 1600px;
-  --layout-content-margin: 32px;
+  --layout-header-height: 44px;
+  --layout-panel-head: 36px;
+  --layout-row-height: 32px;
+  --layout-content-max: 1440px;
+  --layout-content-margin: 0px;
   --layout-grid-columns: 12;
-  --layout-grid-gutter: 24px;
+  --layout-grid-gutter: 1px;
 
-  /* ── 모션 ── */
+  /* ── 모션 — 120ms 하나 ── */
   --motion-fast: 120ms;
-  --motion-base: 200ms;
-  --motion-slow: 250ms;
-  --motion-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --motion-base: 120ms;
+  --motion-slow: 120ms;
+  --motion-easing: ease;
 }
 
-/*
- * 등락색 모드 — 기본은 한국 관습(상승 빨강 / 하락 파랑).
- * 하락 파랑(--p-blue-01)은 브랜드 시안과 ΔE 19.8로 분리돼 "시안=하락" 오독을 막는다.
- */
+/* 등락색 모드 — 기본은 한국 관습(상승 빨강 / 하락 파랑). 배경 채움은 쓰지 않는다(-bg는 호환용 투명). */
 :root,
 [data-updown="kr"] {
-  --market-up: var(--p-rose-01);
-  --market-up-bg: rgba(255, 77, 109, 0.16);
+  --market-up: var(--p-red-01);
+  --market-up-bg: transparent;
   --market-down: var(--p-blue-01);
-  --market-down-bg: rgba(79, 168, 255, 0.16);
+  --market-down-bg: transparent;
   --market-flat: var(--p-ink-11);
 }
 
 :root {
-  --preview-kr-up: var(--p-rose-01);
+  --preview-kr-up: var(--p-red-01);
   --preview-kr-down: var(--p-blue-01);
-  --preview-global-up: var(--p-mint-01);
-  --preview-global-down: var(--p-rose-01);
+  --preview-global-up: var(--p-green-01);
+  --preview-global-down: var(--p-red-01);
 }
 
 [data-updown="global"] {
-  --market-up: var(--p-mint-01);
-  --market-up-bg: rgba(45, 224, 165, 0.16);
-  --market-down: var(--p-rose-01);
-  --market-down-bg: rgba(255, 77, 109, 0.16);
+  --market-up: var(--p-green-01);
+  --market-up-bg: transparent;
+  --market-down: var(--p-red-01);
+  --market-down-bg: transparent;
   --market-flat: var(--p-ink-11);
 }
 
-/* 라이트 테마 — 슬롯 예약(이 제품은 다크 단일 운영). */
-[data-theme="light"] {
-  /* 값 없음 — 채워지기 전까지 다크(:root) 값을 상속한다. */
-}
+/* 단일 테마(쿨 블랙). 라이트 슬롯은 만들지 않는다 — 저장된 값이 light여도 :root 값을 쓴다. */

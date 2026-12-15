@@ -57,8 +57,9 @@ def generate() -> Path:
         # **이번 실행에서 실제로 수집한** 4계좌 전량일 때만 원장에 남긴다. 승계값은 어제 값이라
         # 오늘 행으로 기록하면 다음 날 전일 대비가 통째로 거짓이 된다(design/08 §S3의 연장).
         if missing or carried:
-            log.warning("Asset 발행(확보 %s · 승계 %s · 결측 %s) — 스냅샷 원장 기록 보류",
-                        ",".join(covered), ",".join(carried) or "없음", ",".join(missing) or "없음")
+            # 건수만 — Actions 로그는 공개다. 어느 계좌인지는 암호문 안의 missing_roles가 화면에 보여 준다.
+            log.warning("Asset 발행(확보 %d · 승계 %d · 결측 %d) — 스냅샷 원장 기록 보류",
+                        len(covered), len(carried), len(missing))
         else:
             asset_snapshot_repository.append_snapshot(
                 payload["total_assets_krw"],
@@ -70,12 +71,14 @@ def generate() -> Path:
     else:
         log.info("ASSET_PASSPHRASE 미설정 — Asset 암호화 발행 skip(결측 문법)")
 
-    # 승계는 covered에 포함되므로 items만 보면 결측을 놓친다 — detail에 사실대로 나눠 적는다
+    # 승계는 covered에 포함되므로 items만 보면 결측을 놓친다 — detail에 사실대로 나눠 적는다.
+    # 공개 runlog에는 **건수만** 남긴다 — 계좌 이름을 적으면 보유 계좌 구성이 공개된다(design/29 §7 T6).
+    # 어느 계좌가 빠졌는지는 암호문 안의 missing_roles(자산 화면)로 본다.
     fresh = [r for r in covered if r not in carried]
     runlog.note("Asset Publish",
                 items=len(fresh),
-                detail=f"수집 {','.join(fresh) or '없음'} · 승계 {','.join(carried) or '없음'}"
-                       f" · 결측 {','.join(missing) or '없음'} · 발행 {'O' if published else 'X'}")
+                detail=f"수집 {len(fresh)} · 승계 {len(carried)} · 결측 {len(missing)}"
+                       f" · 발행 {'O' if published else 'X'}")
 
     out = DOCS_DIR / "asset" / "index.html"
     return render(

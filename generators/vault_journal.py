@@ -70,7 +70,7 @@ def _write(path: Path, text: str) -> None:
 def _yaml_str(s: str) -> str:
     """YAML 큰따옴표 문자열 — 뉴스 제목 등 임의 텍스트용 최소 이스케이프.
 
-    구현은 utils.frontmatter로 옮겼다(vault_ops도 같은 이스케이프가 필요해졌다).
+    구현은 utils.frontmatter로 옮겼다(종전 vault_ops와 공유하려고 — vault_ops는 2026-12 제거).
     """
     return frontmatter.quote(s)
 

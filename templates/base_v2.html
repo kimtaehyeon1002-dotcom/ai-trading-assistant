@@ -8,7 +8,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {#
+    CSP(design/29 §7 T5) — 자산 비밀번호가 sessionStorage에 머무르므로, 이 사이트에서 도는 스크립트는
+    **같은 출처 파일 + 아래 인라인 부트 스니펫(해시)** 뿐이어야 한다. 부트 스니펫을 한 글자라도 바꾸면
+    해시를 다시 계산해야 한다 — tests/test_security_guards.py가 렌더 결과로 대조한다.
+    데이터 요청(connect-src)은 시장 화면의 외부 피드 때문에 제한하지 않는다.
+  #}
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-f3RgB5OippshdsND7U7TU1ihNuHnkVbnDChC+atiSaw='; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>{% block title %}{{ site.title }}{% endblock %}</title>
+  {# 글꼴 — Pretendard Variable(한글·숫자), JetBrains Mono(종목코드). design/00 §5 #}
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  {# 외부 리소스는 이것 하나 — 버전 고정 + SRI. 파일이 바뀌면 브라우저가 거부한다(글꼴만 시스템 글꼴로 대체됨). #}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
   <link rel="stylesheet" href="{{ root }}/static/css/tokens.css?v={{ asset_v() }}">
   <link rel="stylesheet" href="{{ root }}/static/css/base_v2.css?v={{ asset_v() }}">
   <link rel="stylesheet" href="{{ root }}/static/css/components.css?v={{ asset_v() }}">
@@ -54,10 +66,6 @@
     모든 페이지")라 base_v2.html에서 무조건 로드한다 — store.js와 동일 원칙(design/22 §5-1).
   #}
   <script src="{{ root }}/static/js/stockhub.js?v={{ asset_v() }}" defer></script>
-  {#
-    글로벌 검색(Ctrl/⌘+K)도 헤더가 모든 v2 페이지에 공통이므로 전역 로드한다(design/00 §7-2).
-  #}
-  <script src="{{ root }}/static/js/search.js?v={{ asset_v() }}" defer></script>
   {#
     차트 엔진도 전역이다 — Macro 타일·Asset 추이·TA 라인이 모두 같은 좌표계·같은 호버 규칙을
     써야 "한 시스템"으로 읽힌다. defer라 순서가 보장되므로 페이지 스크립트에서 TAChart를

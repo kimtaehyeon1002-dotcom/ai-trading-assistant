@@ -1,6 +1,6 @@
 """원격 runlog 기록을 로컬 runlog에 되살린다 — 데스크톱 배포와 CI push가 공유하는 단일 구현.
 
-`docs/ai-office/runlog.json`은 GitHub Actions 6종과 데스크톱이 같이 쓰는 **누적 원장**이다.
+`docs/data/meta/runlog.json`은 GitHub Actions 6종과 데스크톱이 같이 쓰는 **누적 원장**이다.
 생성물(docs/**)은 rebase에서 한쪽을 골라도 재빌드로 정정되지만, 이 파일은 재빌드로 복원되지
 않는다 — 고르는 순간 상대가 기록한 워커가 영구히 사라진다.
 
@@ -34,8 +34,8 @@ from config.settings import DOCS_DIR  # noqa: E402
 from utils import runlog  # noqa: E402
 from utils.jsonio import load_json, save_json  # noqa: E402
 
-RUNLOG_REL = "docs/ai-office/runlog.json"
-RUNLOG_PATH = DOCS_DIR / "ai-office" / "runlog.json"
+RUNLOG_REL = "docs/data/meta/runlog.json"
+RUNLOG_PATH = DOCS_DIR / "data" / "meta" / "runlog.json"
 
 DEFAULT_REF = "origin/main"
 
@@ -90,7 +90,7 @@ def merge_from_ref(
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="원격 runlog 기록 병합(design/26 §8-2)")
+    ap = argparse.ArgumentParser(description="원격 runlog 기록 병합")
     ap.add_argument("--ref", default=DEFAULT_REF, help=f"비교 대상 ref (기본 {DEFAULT_REF})")
     args = ap.parse_args(argv)
 

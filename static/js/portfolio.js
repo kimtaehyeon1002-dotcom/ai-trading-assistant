@@ -15,9 +15,10 @@
   var stopIdle = null;
 
   var ROLE_ORDER = ["kiwoom", "kis_isa", "kis_foreign", "bybit"];
-  var SERIES = ["var(--chart-series-1)", "var(--chart-series-2)", "var(--chart-series-3)",
-                "var(--chart-series-4)"];
-  var OTHERS = "var(--chart-series-5)";
+  // 종목은 통화가 아니므로 무채 4단계를 쓴다(design/00 §3 데이터).
+  var SERIES = ["var(--chart-neutral-1)", "var(--chart-neutral-2)", "var(--chart-neutral-3)",
+                "var(--chart-neutral-4)"];
+  var OTHERS = "var(--chart-series-other)";
 
   function esc(s) { return F.escapeHtml(s); }
 

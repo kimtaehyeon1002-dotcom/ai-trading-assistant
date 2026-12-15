@@ -138,7 +138,8 @@ def test_rendered_dashboard_is_v2_shell_with_exactly_five_cards(tmp_path):
     out = render("pages/dashboard_v2.html", _sample_context(), tmp_path / "index.html")
     html = out.read_text(encoding="utf-8")
     assert 'class="v2-drawer"' in html
-    assert 'aria-current="page"' in html
+    # 2026-12 재정비: Morning은 내비에서 내렸으므로(config/nav.py) 활성 탭 표시가 없는 것이 맞다.
+    assert 'aria-current="page"' not in html
     for card_id in ("dash-hero", "dash-kr", "dash-us", "dash-news", "dash-schedule"):
         assert f'id="{card_id}"' in html, f"{card_id} 카드 누락"
     # design/01 §3-1 "정확히 5개" 계약 — opt-in 카드(관심종목 등)는 없어야 한다

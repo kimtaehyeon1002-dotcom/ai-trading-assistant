@@ -4,7 +4,6 @@
 {% macro gate_modal(prefix, title) %}
 <div id="{{ prefix }}-gate-overlay" class="v2-gate-overlay">
   <div class="v2-gate-modal" role="dialog" aria-modal="true" aria-labelledby="{{ prefix }}-gate-title">
-    <div class="v2-gate-modal__icon" aria-hidden="true">🔒</div>
     <h2 id="{{ prefix }}-gate-title" class="v2-gate-modal__title">{{ title }} 잠금 해제</h2>
     <p class="v2-gate-modal__desc">자산 데이터는 비밀번호 확인 후 표시됩니다</p>
     <form id="{{ prefix }}-gate-form" autocomplete="off">

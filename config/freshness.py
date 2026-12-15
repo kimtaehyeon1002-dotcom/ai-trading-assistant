@@ -15,3 +15,32 @@ THRESHOLDS: dict[str, tuple[int, int]] = {
     # 종목 랭킹(design/21 §225 "마감 EOD 스냅샷으로 축소") — ta_eod와 동일 문턱 재사용
     "stock_ranking": (24 * 60, 72 * 60),
 }
+
+# 워커별 기대 갱신 주기(분) — Settings ④ "데이터 갱신 안내"의 expected_T_min 원천.
+# 종전 config/slo.py(자가점검 루프, 2026-12 제거)에 있던 cadence_min 값을 그대로 옮겼다.
+# 표에 없는 워커는 None(정책 미정)으로 정직하게 표기된다.
+CADENCE_MIN: dict[str, int | None] = {
+    "Vault Sync": 30,
+    "Vault Journal": 30,
+    "Publisher": 30,
+    "News Research": 30,
+    "Translator": 30,
+    "Data Officer": 30,
+    "Theme Analyst": 24 * 60,
+    "TA Analyst": 24 * 60,
+    "Macro FRED": 60,
+    "Macro ECOS": 60,
+    "Macro Upbit": 60,
+    "Macro History": 60,
+    "Stock KR Ranking": 60,
+    "Stock US Ranking": 60,
+    "Stock Hub 보조시세": 60,
+    "FS DART corpCode": 24 * 60,
+    "FS EDGAR CIK맵": 24 * 60,
+    "Trade Manager": None,
+    "Asset Kiwoom": 24 * 60,
+    "Asset KIS 위탁": 12 * 60,
+    "Asset KIS ISA": 12 * 60,
+    "Asset BYBIT": 12 * 60,
+    "Asset Publish": 12 * 60,
+}

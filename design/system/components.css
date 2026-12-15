@@ -1,0 +1,103 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");
+
+/* 자산관리 대시보드 — 터미널식 패널 레이아웃. 값은 전부 tokens.css 변수에서만 온다.
+   원칙: 떠 있는 카드 대신 1px 틈으로 나뉜 패널 / 외곽선 없는 평면 컨트롤 / 색은 강조 하나 + 등락. */
+html, body { background: var(--surface-base); color: var(--text-primary); font: 400 13px/20px var(--font-sans); margin: 0; -webkit-font-smoothing: antialiased; }
+.ds-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+:focus-visible { outline: 1px solid var(--focus-ring-color); outline-offset: 1px; }
+
+/* ── 레이아웃: 패널 격자 — 틈(1px)이 곧 구분선 ── */
+.ds-grid { display: grid; gap: 1px; background: var(--border-subtle); }
+.ds-panel { background: var(--surface-card); min-width: 0; }
+.ds-panel__head { display: flex; align-items: center; gap: var(--space-3); height: var(--layout-panel-head); padding: 0 var(--space-3); border-bottom: 1px solid var(--border-subtle); }
+.ds-panel__title { margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text-primary); }
+.ds-panel__meta { margin-left: auto; font-size: 11px; line-height: 16px; color: var(--text-tertiary); }
+.ds-panel__body { padding: var(--space-3); }
+
+/* ── 상단 바와 탭 ── */
+.ds-bar { display: flex; align-items: center; gap: var(--space-4); height: var(--layout-header-height); padding: 0 var(--space-3); background: var(--surface-card); border-bottom: 1px solid var(--border-subtle); }
+.ds-brand { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text-primary); }
+.ds-brand::before { content: ""; width: 8px; height: 8px; background: var(--brand-primary); transform: rotate(45deg); }
+.ds-tabs { display: flex; align-items: stretch; gap: var(--space-1); height: 100%; }
+.ds-tab { display: inline-flex; align-items: center; padding: 0 var(--space-2); border: 0; background: none; font: 500 13px/20px var(--font-sans); color: var(--text-tertiary); cursor: pointer; box-shadow: inset 0 -2px 0 transparent; }
+.ds-tab:hover { color: var(--text-primary); }
+.ds-tab[aria-selected="true"] { color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--brand-primary); }
+.ds-spacer { flex: 1; }
+
+/* ── 라벨 ── */
+.ds-label { font-size: 11px; line-height: 16px; font-weight: 500; color: var(--text-tertiary); }
+.ds-label--en { text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ── StatValue ── */
+.ds-stat { display: flex; flex-direction: column; gap: 2px; }
+.ds-stat__value { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; }
+.ds-stat__value--lg { font-size: 20px; line-height: 28px; letter-spacing: 0; }
+.ds-stat__sub { display: flex; align-items: center; gap: var(--space-2); font-size: 11px; line-height: 16px; color: var(--text-tertiary); }
+
+/* ── ChangeValue: 글자색만, 배경 없음 ── */
+.ds-change { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-change--up { color: var(--market-up); }
+.ds-change--down { color: var(--market-down); }
+.ds-change--flat { color: var(--market-flat); }
+
+/* ── Status: 점 + 문구, 외곽선 없음 ── */
+.ds-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; line-height: 16px; color: var(--text-secondary); white-space: nowrap; }
+.ds-status::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-badge); background: var(--dot, var(--text-tertiary)); }
+.ds-status--fresh { --dot: var(--status-success); }
+.ds-status--delayed { --dot: var(--status-warning); }
+.ds-status--stale { --dot: var(--text-tertiary); color: var(--text-tertiary); }
+.ds-status--closed { --dot: var(--text-secondary); }
+.ds-status--error { color: var(--status-danger); }
+.ds-status--error::before { content: "⚠"; width: auto; height: auto; background: none; font-size: 11px; }
+
+/* ── Button: 평면, 외곽선 없음 ── */
+.ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 var(--space-3);
+  border: 0; border-radius: var(--radius-control); background: var(--surface-elevated); color: var(--text-primary);
+  font: 500 13px/20px var(--font-sans); cursor: pointer; transition: background 120ms ease, color 120ms ease; white-space: nowrap; }
+.ds-btn:hover { background: var(--border-default); }
+.ds-btn--primary { background: var(--brand-primary); color: var(--on-brand); font-weight: 600; }
+.ds-btn--primary:hover { background: var(--brand-primary-hover); }
+.ds-btn--primary:active { background: var(--brand-primary-pressed); }
+.ds-btn--ghost { background: transparent; color: var(--text-secondary); }
+.ds-btn--ghost:hover { background: var(--surface-elevated); color: var(--text-primary); }
+.ds-btn:disabled { background: var(--surface-elevated); color: var(--text-disabled); cursor: not-allowed; }
+
+/* ── CurrencySwitch: 글자 세그먼트 ── */
+.ds-seg { display: inline-flex; gap: 2px; }
+.ds-seg__opt { height: 24px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-control); background: transparent;
+  color: var(--text-tertiary); font: 500 12px/16px var(--font-sans); cursor: pointer; }
+.ds-seg__opt:hover { color: var(--text-primary); }
+.ds-seg__opt[aria-pressed="true"] { background: var(--surface-elevated); color: var(--text-primary); }
+
+/* ── 통화 점 ── */
+.ds-ccy { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+.ds-ccy::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-badge); background: var(--ccy, var(--chart-series-other)); }
+.ds-ccy--krw { --ccy: var(--currency-krw); } .ds-ccy--usd { --ccy: var(--currency-usd); }
+.ds-ccy--jpy { --ccy: var(--currency-jpy); } .ds-ccy--eur { --ccy: var(--currency-eur); }
+
+/* ── AllocationBar ── */
+.ds-alloc__bar { display: flex; height: 6px; gap: 1px; background: var(--surface-card); }
+.ds-alloc__seg { height: 100%; }
+.ds-alloc__list { margin-top: var(--space-3); }
+.ds-alloc__row { display: flex; align-items: center; justify-content: space-between; height: 28px; font-size: 13px; }
+.ds-alloc__pct { color: var(--text-primary); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ds-alloc__amt { color: var(--text-tertiary); font-variant-numeric: tabular-nums; margin-left: var(--space-3); min-width: 96px; text-align: right; }
+
+/* ── Table: 행 구분선 없음, 헤더 밑줄 하나 ── */
+.ds-table { width: 100%; border-collapse: collapse; }
+.ds-table th { height: 28px; padding: 0 var(--space-3); text-align: left; font-size: 11px; font-weight: 500; color: var(--text-tertiary); border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+.ds-table td { height: var(--layout-row-height); padding: 0 var(--space-3); font-size: 13px; white-space: nowrap; }
+.ds-table tbody tr:hover td { background: var(--surface-card-hover); }
+.ds-table .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+.ds-table__name { color: var(--text-primary); font-weight: 500; }
+.ds-table__sub { color: var(--text-tertiary); font-size: 11px; margin-left: var(--space-2); }
+.ds-kind { display: inline-block; padding: 0 5px; border-radius: var(--radius-inner); background: var(--surface-elevated); color: var(--text-secondary); font-size: 11px; line-height: 18px; }
+
+/* ── AmountMask ── */
+.ds-masked .ds-amount { filter: blur(8px); user-select: none; }
+kbd { font: 500 11px/16px var(--font-mono); padding: 0 5px; border-radius: var(--radius-inner); background: var(--surface-elevated); color: var(--text-secondary); }
+
+/* ── Link ── */
+.ds-link { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.ds-link:hover { text-decoration-color: var(--text-primary); }

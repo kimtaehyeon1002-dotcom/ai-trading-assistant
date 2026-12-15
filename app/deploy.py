@@ -25,8 +25,8 @@ def _restore_remote_runlog() -> None:
     전제). 그런데 runlog.json은 재빌드로 복원되지 않는 누적 원장이라, 데스크톱이 돌리지 않는
     워커(financials·stock·macro)의 기록이 통째로 사라진다.
 
-    이 단계는 run_build 이전이어야 한다 — 직후의 ai_office.generate()가 이 파일을 prev로 읽어
-    발행하기 때문이다. 실패해도 배포를 막지 않는다.
+    이 단계는 run_build 이전이어야 한다 — 직후의 freshness_meta.generate()가 이 파일을 prev로
+    읽어 누적하기 때문이다. 실패해도 배포를 막지 않는다.
 
     구현은 scripts/merge_remote_runlog로 옮겼다 — CI의 commit-push 액션도 같은 병합이
     필요해졌고(방향만 반대인 같은 유실), 두 벌로 두면 반드시 어긋난다.

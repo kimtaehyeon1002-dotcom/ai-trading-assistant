@@ -29,8 +29,8 @@ jobs:
     env:
       TZ_NAME: Asia/Seoul
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0 — 커밋 고정(design/29 S5)
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0 — 커밋 고정(design/29 S5)
         # TH_DATA(Obsidian vault, private) 브릿지 — 워치리스트 읽기 전용(이 타깃은 저널을 쓰지
         # 않으므로 push 스텝 없음). stock은 유니버스(TOP30×2 ∪ 테마 ∪ 워치리스트, design/21 §8)에
         # 워치리스트를 병합하므로, checkout이 없으면 관심종목이 유니버스에서 조용히 누락된다.
@@ -40,7 +40,7 @@ jobs:
           repository: kimtaehyeon1002-dotcom/TH_DATA
           token: ${{ secrets.TH_DATA_TOKEN }}
           path: TH_DATA
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0 — 커밋 고정(design/29 S5)
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
