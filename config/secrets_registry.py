@@ -105,6 +105,10 @@ SECRETS: tuple[Secret, ...] = (
     # ── 채권 수동 입력 (design/29 §7-3 ①) ──
     Secret("BOND_HOLDINGS", "채권", "장외·해외 채권 보유 목록 JSON — [{id, face, buy_price, buy_date, account}]",
            "ci", status="planned", optional=True, check=_bond_holdings),
+    # ── 알림 (design/32 §5) ──
+    Secret("TELEGRAM_BOT_TOKEN", "알림", "텔레그램 봇 토큰 — 리밸런싱·정지·위험·승인 요청 알림", "both",
+           status="planned", issue="https://t.me/BotFather"),
+    Secret("TELEGRAM_CHAT_ID", "알림", "알림 받을 텔레그램 채팅 ID(숫자)", "both", status="planned"),
     # ── 옵시디언 ──
     Secret("TH_DATA_TOKEN", "옵시디언", "TH_DATA(vault) 저장소 접근 토큰 — fine-grained, 그 저장소 contents만",
            "ci", issue="https://github.com/settings/personal-access-tokens"),

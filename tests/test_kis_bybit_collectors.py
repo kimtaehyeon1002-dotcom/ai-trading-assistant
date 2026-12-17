@@ -43,7 +43,7 @@ def test_isa_falls_back_to_shared_credentials(monkeypatch):
     assert kis_collector._isa_credentials() == ("shared-key", "shared-secret")
 
 
-def test_token_cache_is_per_app_key(monkeypatch):
+def test_token_cache_is_per_app_key(monkeypatch, tmp_path):
     """★회귀: 토큰 캐시가 전역 1개면 먼저 조회한 계좌의 토큰을 다른 계좌가 물려받아,
     그 계좌에 유효하지 않은 토큰으로 요청하게 된다(증상이 '계좌번호 오류'로 나타나 추적이 어렵다)."""
     issued = []
@@ -65,6 +65,8 @@ def test_token_cache_is_per_app_key(monkeypatch):
     import requests
     monkeypatch.setattr(requests, "post", fake_post)
     monkeypatch.setattr(kis_collector, "_memo_tokens", {})
+    # 디스크 캐시도 격리 — 안 하면 이전 실행이 남긴 가짜 토큰을 읽어 두 번째 실행부터 실패한다.
+    monkeypatch.setattr(kis_collector, "_TOKEN_CACHE_FILE", tmp_path / "kis_token.json")
 
     assert kis_collector._get_token("key-a", "secret-a") == "token-for-key-a"
     assert kis_collector._get_token("key-b", "secret-b") == "token-for-key-b"
